@@ -1,0 +1,218 @@
+# Pages CMS configuration — https://pagescms.org
+#
+# How to connect:
+#   1. Go to https://app.pagescms.org, log in with GitHub
+#   2. Select vietts/trentinogravel → admin is auto-generated from this file
+#   3. Editors see structured forms, save triggers a commit → Cloudflare rebuilds
+#
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  input: photos
+  output: photos/
+
+content:
+  - name: content
+    label: Contenuto Sito
+    type: file
+    path: content.json
+    fields:
+
+      - name: about
+        label: About — Manifesto + Form Hero
+        type: object
+        fields:
+          - { name: label,         label: "Section kicker",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: body,          label: "Paragrafo principale",  type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: highlight,     label: "Paragrafo in evidenza", type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: formKicker,    label: "Form kicker",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: formTitle,     label: "Form titolo",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldName,     label: "Form · label Nome",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldEmail,    label: "Form · label Email",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldRoute,    label: "Form · label Percorso", type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionLong,    label: "Form · opzione Lungo",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionShort,   label: "Form · opzione Corto",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldTuscany,  label: "Form · label Tuscany",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionYes,     label: "Form · opzione Sì",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionNo,      label: "Form · opzione No",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacyPrefix, label: "Privacy · prefisso",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacyLink,   label: "Privacy · testo link",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacySuffix, label: "Privacy · suffisso",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: submitBtn,     label: "Bottone submit",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: legal,         label: "Legal / Brevo",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: success,       label: "Messaggio successo",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: routes
+        label: Percorsi
+        type: object
+        fields:
+          - { name: label,            label: "Section kicker",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,            label: "Titolo sezione",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: intro,            label: "Intro (70% sterrato)",       type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: longBadge,        label: "Lungo · badge",              type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longTitle,        label: "Lungo · titolo",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longDesc,         label: "Lungo · descrizione",        type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: longDistance,     label: "Lungo · label distanza",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longElevation,    label: "Lungo · label dislivello",   type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longGravel,       label: "Lungo · label sterrato",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longElevAlt,      label: "Lungo · alt profilo",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longPhotoAlt,     label: "Lungo · alt foto",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longCaption,      label: "Lungo · didascalia foto",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: longCta,          label: "Lungo · CTA",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortBadge,       label: "Corto · badge",              type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortTitle,       label: "Corto · titolo",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortDesc,        label: "Corto · descrizione",        type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: shortDistance,    label: "Corto · label distanza",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortElevation,   label: "Corto · label dislivello",   type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortGravel,      label: "Corto · label sterrato",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortElevAlt,     label: "Corto · alt profilo",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortPhotoAlt,    label: "Corto · alt foto",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortCaption,     label: "Corto · didascalia foto",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: shortCta,         label: "Corto · CTA",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: footnote,         label: "Nota scelta percorso",       type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: pioneer
+        label: Pioneer Edition
+        type: object
+        fields:
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: body1,         label: "Paragrafo 1",           type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: body2,         label: "Paragrafo 2",           type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: body3,         label: "Paragrafo 3",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: places
+        label: Luoghi attraversati
+        type: object
+        fields:
+          - { name: label,         label: "Section kicker",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: intro,         label: "Intro luoghi",          type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+
+      - name: story
+        label: Story — Vette + Esperienza
+        type: object
+        fields:
+          - { name: aLabel,        label: "Vette · kicker",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: aTitle,        label: "Vette · titolo",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: aBody1,        label: "Vette · paragrafo 1",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: aBody2,        label: "Vette · paragrafo 2",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: aBody3,        label: "Vette · paragrafo 3",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: aPhotoAlt,     label: "Vette · alt foto",       type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: aCaption,      label: "Vette · didascalia foto",type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: bLabel,        label: "Esperienza · kicker",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: bTitle,        label: "Esperienza · titolo",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: bBody1,        label: "Esperienza · par. 1",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: bBody2,        label: "Esperienza · par. 2",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: bBody3,        label: "Esperienza · par. 3",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: bPhotoAlt,     label: "Esperienza · alt foto",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: bCaption,      label: "Esperienza · didascalia",type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: organized
+        label: Organizzato da
+        type: object
+        fields:
+          - { name: label,         label: "Kicker",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: body,          label: "Testo BAS",             type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: partnersLabel, label: "Label partner",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: partner1,      label: "Partner 1",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: partner2,      label: "Partner 2",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: partner3,      label: "Partner 3",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: partner4,      label: "Partner 4",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+          - { name: label,         label: "Section kicker",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: photoAlt,      label: "Foto · alt",            type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: photoCaption,  label: "Foto · didascalia",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: q1,            label: "Domanda 1",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a1,            label: "Risposta 1",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: q2,            label: "Domanda 2",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a2,            label: "Risposta 2",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: q3,            label: "Domanda 3",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a3,            label: "Risposta 3",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: q4,            label: "Domanda 4",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a4,            label: "Risposta 4",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: q5,            label: "Domanda 5",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a5,            label: "Risposta 5",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: q6,            label: "Domanda 6",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: a6,            label: "Risposta 6",            type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+
+      - name: waitlist
+        label: Waitlist — CTA finale
+        type: object
+        fields:
+          - { name: kicker,        label: "Kicker",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: title,         label: "Titolo",                type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: body,          label: "Testo intro",           type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: benefit1,      label: "Benefit 1",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: benefit2,      label: "Benefit 2",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: benefit3,      label: "Benefit 3",             type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: date,          label: "Data evento",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: photoAlt,      label: "Foto · alt",            type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: photoCaption,  label: "Foto · didascalia",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldName,     label: "Form · label Nome",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldEmail,    label: "Form · label Email",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldRoute,    label: "Form · label Percorso", type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionLong,    label: "Form · opzione Lungo",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionShort,   label: "Form · opzione Corto",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: fieldTuscany,  label: "Form · label Tuscany",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionYes,     label: "Form · opzione Sì",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: optionNo,      label: "Form · opzione No",     type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacyPrefix, label: "Privacy · prefisso",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacyLink,   label: "Privacy · testo link",  type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: privacySuffix, label: "Privacy · suffisso",    type: object, fields: [{name: it, label: IT, type: text},   {name: en, label: EN, type: text}] }
+          - { name: submitBtn,     label: "Bottone submit",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: legal,         label: "Legal / Brevo",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: success,       label: "Messaggio successo",    type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: countLabel,    label: "Label contatore rider", type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: daysLabel,     label: "Label giorni alla partenza", type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: statDate,      label: "Stat · Data",           type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: statStart,     label: "Stat · Partenza",       type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: statEvent,     label: "Stat · Evento",         type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: statOrganizer, label: "Stat · Organizer",      type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: followLabel,   label: "Seguici",               type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+          - { name: contactsLabel, label: "Label contatti",        type: object, fields: [{name: it, label: IT, type: string}, {name: en, label: EN, type: string}] }
+
+      - name: photos
+        label: Foto
+        type: object
+        fields:
+          - { name: hero,            label: "Hero (sfondo principale)",       type: image, required: false }
+          - { name: storyVette,      label: "Story · Vette dolomitiche",      type: image, required: false }
+          - { name: storyEsperienza, label: "Story · Esperienza rifugio",     type: image, required: false }
+          - { name: routeLong,       label: "Percorso lungo",                 type: image, required: false }
+          - { name: routeShort,      label: "Percorso corto",                 type: image, required: false }
+          - { name: place1,          label: "Luogo 1 · Molveno",              type: image, required: false }
+          - { name: place2,          label: "Luogo 2 · Vigneti",              type: image, required: false }
+          - { name: place3,          label: "Luogo 3 · Borgo",                type: image, required: false }
+          - { name: place4,          label: "Luogo 4",                        type: image, required: false }
+          - { name: place5,          label: "Luogo 5 · Brenta",               type: image, required: false }
+          - { name: place6,          label: "Luogo 6 · Foresta",              type: image, required: false }
+          - { name: place7,          label: "Luogo 7 · Autunno",              type: image, required: false }
+          - { name: place8,          label: "Luogo 8 · Val di Sole",          type: image, required: false }
+          - { name: gallery1,        label: "Gallery 1",                      type: image, required: false }
+          - { name: gallery2,        label: "Gallery 2",                      type: image, required: false }
+          - { name: gallery3,        label: "Gallery 3",                      type: image, required: false }
+          - { name: gallery4,        label: "Gallery 4",                      type: image, required: false }
+          - { name: gallery5,        label: "Gallery 5",                      type: image, required: false }
+          - { name: gallery6,        label: "Gallery 6",                      type: image, required: false }
+          - { name: gallery7,        label: "Gallery 7",                      type: image, required: false }
+          - { name: gallery8,        label: "Gallery 8",                      type: image, required: false }
+          - { name: faq,             label: "FAQ · foto laterale",            type: image, required: false }
+          - { name: waitlist,        label: "Waitlist · foto",                type: image, required: false }
+          - { name: ig1,             label: "Instagram 1",                    type: image, required: false }
+          - { name: ig2,             label: "Instagram 2",                    type: image, required: false }
+          - { name: ig3,             label: "Instagram 3",                    type: image, required: false }
+          - { name: ig4,             label: "Instagram 4",                    type: image, required: false }
+          - { name: ig5,             label: "Instagram 5",                    type: image, required: false }
+          - { name: ig6,             label: "Instagram 6",                    type: image, required: false }
